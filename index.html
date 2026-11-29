@@ -741,6 +741,107 @@
       color: var(--dim);
     }
 
+    /* ============ Featured projects ============ */
+    .projects {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+    .projects .reveal:nth-child(1) { --d: 0; }
+    .projects .reveal:nth-child(2) { --d: 1; }
+
+    .project {
+      display: grid;
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      align-items: stretch;
+    }
+    .project .brackets { inset: 10px; }
+
+    .project-visual {
+      position: relative;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100%;
+      overflow: hidden;
+      border-right: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 28% 18%, rgba(127, 208, 245, 0.2), transparent 58%),
+        linear-gradient(150deg, var(--c1, #08243c), var(--c2, #0d3a5c));
+    }
+    .project-index {
+      position: relative;
+      z-index: 2;
+      padding: 16px 16px 0;
+      font: 500 9px/1 "JetBrains Mono", monospace;
+      letter-spacing: 0.22em;
+      color: rgba(189, 233, 255, 0.7);
+    }
+    .project-visual .cover-glyph {
+      font-size: 72px;
+      padding-bottom: 28px;
+    }
+    .project-visual .telemetry { bottom: 40px; }
+    .project-caption {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-top: 1px solid rgba(127, 208, 245, 0.16);
+      background: linear-gradient(180deg, rgba(3, 10, 18, 0.35), rgba(3, 10, 18, 0.72));
+      font: 500 9px/1 "JetBrains Mono", monospace;
+      letter-spacing: 0.16em;
+      color: var(--dim);
+    }
+    .project-caption b {
+      font-weight: 500;
+      color: var(--cyan);
+      letter-spacing: 0.2em;
+    }
+
+    .project-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 22px 26px 22px;
+    }
+    .project-body .card-top { margin-bottom: 0; }
+    .project-title {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .project-title h3 {
+      font: 600 27px/1.05 "Saira Condensed", sans-serif;
+      letter-spacing: 0.1em;
+      color: #eaf6ff;
+    }
+    .project-note {
+      padding: 4px 7px;
+      border: 1px solid var(--line);
+      font: 500 9px/1 "JetBrains Mono", monospace;
+      letter-spacing: 0.16em;
+      color: var(--dim);
+    }
+    .project-lead {
+      color: #c6dcec;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .project-prose p {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.75;
+    }
+    .project-prose p:last-child { margin-bottom: 0; }
+    .project .tags { margin-top: auto; padding-top: 4px; }
+
     /* ============ About ============ */
     .about-grid {
       display: grid;
@@ -877,13 +978,16 @@
     }
     .modal-panel {
       position: relative;
-      width: min(560px, 100%);
+      width: min(620px, 100%);
       background: linear-gradient(180deg, rgba(10, 26, 44, 0.98), rgba(5, 13, 23, 0.99));
       border: 1px solid rgba(127, 208, 245, 0.42);
       box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.85), 0 0 60px rgba(20, 90, 150, 0.25);
       clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
       translate: 0 18px;
       scale: 0.98;
+      max-height: min(86vh, 760px);
+      display: flex;
+      flex-direction: column;
       transition: translate 0.3s var(--ease-out), scale 0.3s var(--ease-out);
     }
     .modal.is-open .modal-panel { translate: 0 0; scale: 1; }
@@ -898,7 +1002,17 @@
       transition: background 0.2s, color 0.2s;
     }
     .modal-close:hover { background: rgba(191, 137, 112, 0.85); color: #fff; }
-    .modal-body { padding: 22px 24px 26px; }
+    .modal-body { padding: 22px 24px 26px; flex: 1; min-height: 0; overflow-y: auto; }
+    .modal-panel::after {
+      content: "";
+      position: absolute;
+      left: 18px;
+      right: 0;
+      bottom: 0;
+      height: 30px;
+      pointer-events: none;
+      background: linear-gradient(180deg, transparent, rgba(5, 13, 23, 0.95));
+    }
     .modal-body > small {
       font: 500 10px/1 "JetBrains Mono", monospace;
       letter-spacing: 0.2em;
@@ -910,11 +1024,16 @@
       letter-spacing: 0.06em;
       color: #eaf6ff;
     }
-    .modal-body > p {
-      margin-bottom: 18px;
+    .modal-body p {
+      margin: 0 0 14px;
       color: var(--muted);
       font-size: 14px;
       line-height: 1.75;
+    }
+    .modal-body p.modal-lead {
+      color: #c6dcec;
+      font-size: 15px;
+      line-height: 1.6;
     }
     .modal-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; }
     .modal-status {
@@ -941,6 +1060,7 @@
       transition: width 0.8s 0.1s var(--ease-out);
     }
     .modal-status em { font-style: normal; color: var(--cyan); }
+    .modal-status[hidden] { display: none; }
     body.modal-open { overflow: hidden; }
 
     /* ============ Click particles ============ */
@@ -1023,6 +1143,15 @@
       .status-panel { max-width: 440px; }
       .about-grid { grid-template-columns: 1fr; }
       .hud-coord { display: none; }
+      .project { grid-template-columns: 1fr; }
+      .project-visual {
+        min-height: 0;
+        aspect-ratio: 16 / 8;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .project-visual .cover-glyph { font-size: 48px; padding-bottom: 18px; }
+      .project-body { padding: 20px; }
     }
     @media (max-width: 640px) {
       .nav-inner { height: 60px; }
@@ -1030,6 +1159,7 @@
       .nav-links a { font-size: 10px; letter-spacing: 0.06em; }
       .brand small { display: none; }
       .grid { grid-template-columns: 1fr; }
+      .project-title h3 { font-size: 23px; }
       .hero { padding-top: 56px; }
       .hud-corner { width: 22px; height: 22px; }
       .section { padding-left: 20px; padding-right: 20px; }
@@ -1144,7 +1274,7 @@
           <ul class="status-list">
             <li><span>OPERATOR</span><b>HENRY ZHANG</b></li>
             <li><span>ROLE</span><b>GAME DEV</b></li>
-            <li><span>PROJECTS</span><b class="count" data-count="3">00</b></li>
+            <li><span>PROJECTS</span><b class="count" data-count="2">00</b></li>
             <li><span>ENGINES</span><b>UNITY / GODOT</b></li>
           </ul>
           <div class="status-signal">
@@ -1160,91 +1290,78 @@
       <div class="section-head reveal">
         <span class="section-index">01 //</span>
         <h2 data-scramble="GAME_ARCHIVE">GAME_ARCHIVE</h2>
-        <p class="section-sub">// Game projects · click a card for details</p>
+        <p class="section-sub">// Two games in development · click a card for details</p>
       </div>
 
-      <div class="grid">
-        <article class="game-card reveal" tabindex="0" role="button"
-          aria-label="View PROJECT NOVA details"
-          data-title="PROJECT NOVA" data-meta="A-01 / 2D ROGUELIKE · UNITY"
-          data-desc="A 2D roguelike prototype built around room reconstruction: the map reshuffles on every run, and players must build their combat style with limited resources."
-          data-tags="Unity,C#,2D,Roguelike" data-progress="75">
+      <div class="projects">
+        <article class="game-card project reveal" tabindex="0" role="button"
+          aria-label="View NIGHT BREAK details"
+          data-title="NIGHT BREAK" data-meta="P-01 / NARRATIVE 2D PLATFORMER · 2026/01 – PRESENT"
+          data-tags="Narrative,2D Platformer,Dynamic Map">
           <span class="brackets" aria-hidden="true"></span>
-          <div class="card-cover" style="--c1:#08243c;--c2:#0d3a5c">
+          <figure class="project-visual" style="--c1:#06172c;--c2:#134a70">
             <span class="cover-grid" aria-hidden="true"></span>
-            <span class="cover-label">SCHEMATIC / A-01</span>
-            <span class="cover-glyph" aria-hidden="true">◈</span>
+            <span class="project-index">SCHEMATIC / P-01</span>
+            <span class="cover-glyph" aria-hidden="true">◐</span>
             <svg class="telemetry" viewBox="0 0 252 32" aria-hidden="true">
               <path d="M0 23h55l9-8 7 13 10-24 10 19h47l9-11 8 11h97" />
             </svg>
-          </div>
-          <div class="card-body">
-            <div class="card-top"><small>A-01 / 2026</small><span class="card-state">ACTIVE</span></div>
-            <h3>PROJECT NOVA</h3>
-            <p>Room-shuffling 2D roguelike prototype focused on buildcraft and combat feel.</p>
+            <figcaption class="project-caption"><b>NIGHT BREAK</b><span>2026/01 – PRESENT</span></figcaption>
+          </figure>
+          <div class="project-body">
+            <div class="card-top"><small>P-01 / WORKING TITLE</small><span class="card-state">IN DEVELOPMENT</span></div>
+            <div class="project-title">
+              <h3>NIGHT BREAK</h3>
+              <span class="project-note">2D PLATFORMER</span>
+            </div>
+            <p class="project-lead">A narrative-driven 2D platformer whose map keeps changing in response to what the player does.</p>
+            <div class="project-prose">
+              <p>A story about man’s relationship with nature, substance abuse, and delusion.</p>
+              <p>Light falls on the plantation planet PXVI for the first time in two hundred years, and the mystery of the glowing sorrealis plant resolves. Nature always has a reason: the glowing plant on a world of constant sun was, in retrospect, a warning of what was coming.</p>
+              <p>The player crosses a world first shrouded in darkness, then glowing brightly with light. In the dark there is madness; in the light there is madness too. In the ruins of PXVI, nowhere is safe. Repair the spaceship lying broken in Hope Station and you can leave this land trapped in light and shadow — or confront whatever lurks on the moon.</p>
+            </div>
             <div class="tags">
-              <span class="tag">Unity</span>
-              <span class="tag">C#</span>
-              <span class="tag">2D</span>
-              <span class="tag">Roguelike</span>
+              <span class="tag">Narrative</span>
+              <span class="tag">2D Platformer</span>
+              <span class="tag">Dynamic Map</span>
             </div>
           </div>
-          <div class="card-progress"><i style="--p: 75%"></i><span>BUILD 75%</span></div>
         </article>
 
-        <article class="game-card reveal" tabindex="0" role="button"
-          aria-label="View DEEP SIGNAL details"
-          data-title="DEEP SIGNAL" data-meta="B-02 / 3D PUZZLE · GODOT"
-          data-desc="A deep-sea signal station puzzle game: switch sonar bands and reroute signals to restore the silent facility. The core is spatial logic and information puzzles."
-          data-tags="Godot,GDScript,3D,Puzzle" data-progress="40">
+        <article class="game-card project reveal" tabindex="0" role="button"
+          aria-label="View RICOCHET BLADE details"
+          data-title="RICOCHET BLADE" data-meta="P-02 / FIRST-PERSON MOMENTUM · 2026/10 – PRESENT"
+          data-tags="First-Person,Momentum,Parry,Systemic">
           <span class="brackets" aria-hidden="true"></span>
-          <div class="card-cover" style="--c1:#052a3a;--c2:#0a4860">
+          <figure class="project-visual" style="--c1:#07202f;--c2:#11566b">
             <span class="cover-grid" aria-hidden="true"></span>
-            <span class="cover-label">SCHEMATIC / B-02</span>
-            <span class="cover-glyph" aria-hidden="true">≋</span>
+            <span class="project-index">SCHEMATIC / P-02</span>
+            <span class="cover-glyph" aria-hidden="true">↯</span>
             <svg class="telemetry" viewBox="0 0 252 32" aria-hidden="true">
               <path d="M0 23h55l9-8 7 13 10-24 10 19h47l9-11 8 11h97" />
             </svg>
-          </div>
-          <div class="card-body">
-            <div class="card-top"><small>B-02 / 2026</small><span class="card-state">ACTIVE</span></div>
-            <h3>DEEP SIGNAL</h3>
-            <p>A deep-sea puzzle prototype built around sonar frequencies, focused on recombining spatial information.</p>
+            <figcaption class="project-caption"><b>RICOCHET BLADE</b><span>2026/10 – PRESENT</span></figcaption>
+          </figure>
+          <div class="project-body">
+            <div class="card-top"><small>P-02 / A.K.A. PARRYMASTER</small><span class="card-state">IN DEVELOPMENT</span></div>
+            <div class="project-title">
+              <h3>RICOCHET BLADE</h3>
+              <span class="project-note">FIRST-PERSON</span>
+            </div>
+            <p class="project-lead">A first-person momentum game where the ground is not a way to travel.</p>
+            <div class="project-prose">
+              <p>There is no run button. You slash a surface and the recoil throws you off it, so a room is not a space you cross but a set of surfaces you spend.</p>
+              <p>Every verb in the game settles into the same number. The speed you arrive with is the damage you deal, the force that breaks a gate, and the height you reach; the speedometer at the bottom of the screen is the only number that matters.</p>
+              <p>Parry is not a shield but a turn: press, bank your current velocity, brake hard, and whatever you touch inside the window inherits your direction — a wall, a ceiling, or the bolt that was about to kill you. Heat is the tax on slashing in midair, so the walls become the only place to cool down, and the room stops being a shape and starts being a route.</p>
+              <p>You wake empty-handed in a stone corridor, break the glass case, and take the blade. Three shards open the rift at the top of the room; the gates in between only answer to a number painted on them. Four things hunt you — a walker that keeps its distance, a flyer that never stands still, a hurler, and a red charger that can only be answered with a parry — and each one exists to make you move rather than shoot. Clearing the run is the least interesting part of it: what you keep is the line you drew through the room, and the run after that, when you try to draw it faster, or without ever touching the floor.</p>
+            </div>
             <div class="tags">
-              <span class="tag">Godot</span>
-              <span class="tag">GDScript</span>
-              <span class="tag">3D</span>
-              <span class="tag">Puzzle</span>
+              <span class="tag">First-Person</span>
+              <span class="tag">Momentum</span>
+              <span class="tag">Parry</span>
+              <span class="tag">Systemic</span>
             </div>
           </div>
-          <div class="card-progress"><i style="--p: 40%"></i><span>BUILD 40%</span></div>
-        </article>
-
-        <article class="game-card reveal" tabindex="0" role="button"
-          aria-label="View ORBITAL DRIFT details"
-          data-title="ORBITAL DRIFT" data-meta="C-03 / SPACE RACING · UNREAL"
-          data-desc="A low-gravity space racing level design experiment: use orbital launches and inertial drifting to find the shortest route between stations."
-          data-tags="Unreal,Level Design,Blueprints" data-progress="20">
-          <span class="brackets" aria-hidden="true"></span>
-          <div class="card-cover" style="--c1:#101b3a;--c2:#1a3566">
-            <span class="cover-grid" aria-hidden="true"></span>
-            <span class="cover-label">SCHEMATIC / C-03</span>
-            <span class="cover-glyph" aria-hidden="true">✦</span>
-            <svg class="telemetry" viewBox="0 0 252 32" aria-hidden="true">
-              <path d="M0 23h55l9-8 7 13 10-24 10 19h47l9-11 8 11h97" />
-            </svg>
-          </div>
-          <div class="card-body">
-            <div class="card-top"><small>C-03 / 2026</small><span class="card-state">ACTIVE</span></div>
-            <h3>ORBITAL DRIFT</h3>
-            <p>Low-gravity space racing level experiment built around inertia and orbital boosts.</p>
-            <div class="tags">
-              <span class="tag">Unreal</span>
-              <span class="tag">Level Design</span>
-              <span class="tag">Blueprints</span>
-            </div>
-          </div>
-          <div class="card-progress"><i style="--p: 20%"></i><span>BUILD 20%</span></div>
         </article>
       </div>
     </section>
@@ -1330,9 +1447,9 @@
       <div class="modal-body">
         <small id="modalMeta">A-01 / PROJECT</small>
         <h3 id="modalTitle">—</h3>
-        <p id="modalDesc">—</p>
+        <div id="modalDesc"></div>
         <div class="modal-tags" id="modalTags"></div>
-        <div class="modal-status">
+        <div class="modal-status" id="modalStatus">
           <span>BUILD</span>
           <i><b id="modalBar"></b></i>
           <em id="modalPct">—</em>
@@ -1528,8 +1645,9 @@
             var r = card.getBoundingClientRect();
             var mx = (e.clientX - r.left) / r.width;
             var my = (e.clientY - r.top) / r.height;
-            card.style.setProperty("--ry", ((mx - 0.5) * 10).toFixed(2) + "deg");
-            card.style.setProperty("--rx", ((0.5 - my) * 8).toFixed(2) + "deg");
+            var gain = card.classList.contains("project") ? 0.4 : 1;
+            card.style.setProperty("--ry", ((mx - 0.5) * 10 * gain).toFixed(2) + "deg");
+            card.style.setProperty("--rx", ((0.5 - my) * 8 * gain).toFixed(2) + "deg");
             card.style.setProperty("--gx", (mx * 100).toFixed(1) + "%");
             card.style.setProperty("--gy", (my * 100).toFixed(1) + "%");
           });
@@ -1548,13 +1666,31 @@
       var modalTags = document.getElementById("modalTags");
       var modalBar = document.getElementById("modalBar");
       var modalPct = document.getElementById("modalPct");
+      var modalStatus = document.getElementById("modalStatus");
       var lastFocus = null;
 
       function openModal(card) {
         lastFocus = document.activeElement;
         modalMeta.textContent = card.dataset.meta || "";
         modalTitle.textContent = card.dataset.title || "";
-        modalDesc.textContent = card.dataset.desc || "";
+        modalDesc.textContent = "";
+        var lead = card.querySelector(".project-lead");
+        if (lead) {
+          var leadCopy = document.createElement("p");
+          leadCopy.className = "modal-lead";
+          leadCopy.textContent = lead.textContent;
+          modalDesc.appendChild(leadCopy);
+        }
+        card.querySelectorAll(".project-prose p").forEach(function (para) {
+          var copy = document.createElement("p");
+          copy.textContent = para.textContent;
+          modalDesc.appendChild(copy);
+        });
+        if (!modalDesc.firstChild && card.dataset.desc) {
+          var single = document.createElement("p");
+          single.textContent = card.dataset.desc;
+          modalDesc.appendChild(single);
+        }
         modalTags.innerHTML = "";
         (card.dataset.tags || "").split(",").forEach(function (t) {
           if (!t.trim()) return;
@@ -1563,17 +1699,23 @@
           span.textContent = t.trim();
           modalTags.appendChild(span);
         });
-        var p = parseInt(card.dataset.progress, 10) || 0;
-        modalPct.textContent = p + "%";
-        modalBar.style.width = "0%";
+        var pct = parseInt(card.dataset.progress, 10);
+        var hasPct = !isNaN(pct);
+        modalStatus.hidden = !hasPct;
+        if (hasPct) {
+          modalPct.textContent = pct + "%";
+          modalBar.style.width = "0%";
+        }
         modal.classList.add("is-open");
         modal.setAttribute("aria-hidden", "false");
         document.body.classList.add("modal-open");
-        requestAnimationFrame(function () {
+        if (hasPct) {
           requestAnimationFrame(function () {
-            modalBar.style.width = p + "%";
+            requestAnimationFrame(function () {
+              modalBar.style.width = pct + "%";
+            });
           });
-        });
+        }
         modal.querySelector(".modal-close").focus();
       }
 
