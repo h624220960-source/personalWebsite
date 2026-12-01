@@ -1,2 +1,9 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# keep binary assets byte-exact
+*.zip binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.exe binary

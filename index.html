@@ -803,6 +803,121 @@
       letter-spacing: 0.2em;
     }
 
+    /* --- photo cover variant --- */
+    .project-visual.has-photo { background: #0a1018; }
+    .project-photo-frame {
+      position: relative;
+      flex: 1;
+      min-height: 200px;
+      overflow: hidden;
+    }
+    .project-photo {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 42%;
+      filter: saturate(0.94) contrast(1.04);
+      scale: 1.002;
+      transition: scale 0.8s var(--ease-out), filter 0.5s;
+    }
+    .game-card:hover .project-photo,
+    .game-card:focus-visible .project-photo {
+      scale: 1.05;
+      filter: saturate(1.06) contrast(1.07);
+    }
+    .project-photo-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(3, 9, 16, 0.6), transparent 30%),
+        radial-gradient(ellipse at 50% 118%, rgba(3, 9, 16, 0.55), transparent 62%),
+        repeating-linear-gradient(180deg, rgba(127, 208, 245, 0.04) 0 1px, transparent 1px 4px);
+    }
+    .project-visual.has-photo .project-index {
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 3;
+      padding: 13px 15px;
+      color: rgba(214, 240, 255, 0.9);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
+    }
+    .project-visual.has-photo .project-index::before {
+      content: "";
+      position: absolute;
+      inset: 9px auto auto 9px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #9ee0ff;
+      box-shadow: 0 0 10px #9ee0ff;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .project-visual.has-photo .project-index { padding-left: 22px; }
+
+    /* --- download button --- */
+    .dl-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 2px;
+    }
+    .dl-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 18px 10px 13px;
+      border: 1px solid rgba(127, 208, 245, 0.34);
+      background: rgba(127, 208, 245, 0.08);
+      color: #d9f1ff;
+      font: 500 10px/1 "JetBrains Mono", monospace;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+      transition: background 0.25s, border-color 0.25s, color 0.25s, box-shadow 0.3s;
+    }
+    .dl-btn .dl-ico {
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: 20px;
+      height: 20px;
+      border: 1px solid rgba(158, 224, 255, 0.45);
+      font-size: 12px;
+      letter-spacing: 0;
+      color: #bde9ff;
+    }
+    .dl-btn small {
+      display: block;
+      margin-top: 5px;
+      font-size: 8px;
+      letter-spacing: 0.12em;
+      color: var(--dim);
+    }
+    .dl-btn:hover,
+    .dl-btn:focus-visible {
+      border-color: #9ee0ff;
+      background: rgba(127, 208, 245, 0.18);
+      color: #fff;
+      box-shadow: 0 0 24px rgba(127, 208, 245, 0.32);
+    }
+    .dl-btn:hover small,
+    .dl-btn:focus-visible small { color: #9ddcff; }
+    .dl-note {
+      font: 500 9px/1.5 "JetBrains Mono", monospace;
+      letter-spacing: 0.1em;
+      color: var(--dim);
+    }
+    .modal-dl { margin: 0 0 22px; }
+    .modal-dl[hidden] { display: none; }
+
     .project-body {
       display: flex;
       flex-direction: column;
@@ -1036,6 +1151,7 @@
       line-height: 1.6;
     }
     .modal-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; }
+    .modal-dl a { margin-bottom: 0; }
     .modal-status {
       display: grid;
       grid-template-columns: auto 1fr auto;
@@ -1151,6 +1267,7 @@
         border-bottom: 1px solid var(--line);
       }
       .project-visual .cover-glyph { font-size: 48px; padding-bottom: 18px; }
+      .project-photo-frame { min-height: 0; }
       .project-body { padding: 20px; }
     }
     @media (max-width: 640px) {
@@ -1331,15 +1448,18 @@
         <article class="game-card project reveal" tabindex="0" role="button"
           aria-label="View RICOCHET BLADE details"
           data-title="RICOCHET BLADE" data-meta="P-02 / FIRST-PERSON MOMENTUM · 2026/10 – PRESENT"
-          data-tags="First-Person,Momentum,Parry,Systemic">
+          data-tags="First-Person,Momentum,Parry,Systemic"
+          data-download="assets/downloads/ParryMaster-RicochetBlade-win64.zip"
+          data-download-meta="WIN64 · ZIP · 43 MB">
           <span class="brackets" aria-hidden="true"></span>
-          <figure class="project-visual" style="--c1:#07202f;--c2:#11566b">
-            <span class="cover-grid" aria-hidden="true"></span>
-            <span class="project-index">SCHEMATIC / P-02</span>
-            <span class="cover-glyph" aria-hidden="true">↯</span>
-            <svg class="telemetry" viewBox="0 0 252 32" aria-hidden="true">
-              <path d="M0 23h55l9-8 7 13 10-24 10 19h47l9-11 8 11h97" />
-            </svg>
+          <figure class="project-visual has-photo">
+            <div class="project-photo-frame">
+              <img class="project-photo" src="assets/ricochet-blade-cover.webp"
+                onerror="this.onerror=null;this.src='assets/ricochet-blade-cover.jpg';"
+                alt="RICOCHET BLADE gameplay — first-person view of a stone arena with the blade mid-swing, incoming bolts, and the speed / parry / sword-heat HUD"
+                width="1200" height="665" loading="lazy" decoding="async" />
+              <span class="project-index">BUILD FOOTAGE / P-02</span>
+            </div>
             <figcaption class="project-caption"><b>RICOCHET BLADE</b><span>2026/10 – PRESENT</span></figcaption>
           </figure>
           <div class="project-body">
@@ -1360,6 +1480,15 @@
               <span class="tag">Momentum</span>
               <span class="tag">Parry</span>
               <span class="tag">Systemic</span>
+            </div>
+            <div class="dl-row">
+              <a class="dl-btn" href="assets/downloads/ParryMaster-RicochetBlade-win64.zip"
+                download="ParryMaster-RicochetBlade-win64.zip"
+                aria-label="Download RICOCHET BLADE playable build for Windows 64-bit (zip, 43 MB)">
+                <span class="dl-ico" aria-hidden="true">↓</span>
+                <span>Download build<small>WIN64 · ZIP · 43 MB</small></span>
+              </a>
+              <span class="dl-note">// UNZIP &amp; RUN RicochetBlade.exe</span>
             </div>
           </div>
         </article>
@@ -1449,6 +1578,12 @@
         <h3 id="modalTitle">—</h3>
         <div id="modalDesc"></div>
         <div class="modal-tags" id="modalTags"></div>
+        <div class="modal-dl" id="modalDl" hidden>
+          <a class="dl-btn" id="modalDlLink" href="#" download>
+            <span class="dl-ico" aria-hidden="true">↓</span>
+            <span>Download build<small id="modalDlMeta">WIN64 · ZIP</small></span>
+          </a>
+        </div>
         <div class="modal-status" id="modalStatus">
           <span>BUILD</span>
           <i><b id="modalBar"></b></i>
@@ -1667,6 +1802,9 @@
       var modalBar = document.getElementById("modalBar");
       var modalPct = document.getElementById("modalPct");
       var modalStatus = document.getElementById("modalStatus");
+      var modalDl = document.getElementById("modalDl");
+      var modalDlLink = document.getElementById("modalDlLink");
+      var modalDlMeta = document.getElementById("modalDlMeta");
       var lastFocus = null;
 
       function openModal(card) {
@@ -1700,6 +1838,13 @@
           modalTags.appendChild(span);
         });
         var pct = parseInt(card.dataset.progress, 10);
+        var download = card.dataset.download || "";
+        modalDl.hidden = !download;
+        if (download) {
+          modalDlLink.href = download;
+          modalDlLink.setAttribute("download", download.split("/").pop());
+          modalDlMeta.textContent = card.dataset.downloadMeta || "WIN64 · ZIP";
+        }
         var hasPct = !isNaN(pct);
         modalStatus.hidden = !hasPct;
         if (hasPct) {
@@ -1730,7 +1875,11 @@
       function initCards() {
         document.querySelectorAll(".game-card").forEach(function (card) {
           card.addEventListener("click", function () { openModal(card); });
+          card.querySelectorAll("a[download], a[href]").forEach(function (link) {
+            link.addEventListener("click", function (e) { e.stopPropagation(); });
+          });
           card.addEventListener("keydown", function (e) {
+            if (e.target && e.target.closest && e.target.closest("a")) return;
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
               openModal(card);
