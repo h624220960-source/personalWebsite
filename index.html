@@ -860,6 +860,49 @@
     }
     .project-visual.has-photo .project-index { padding-left: 22px; }
 
+    /* --- screenshot set (shown inside the project modal) --- */
+    .project-shots { display: none; }
+    .modal-body .project-shots { display: block; margin: 10px 0 20px; }
+    .modal-body .project-shots h4 {
+      margin: 0 0 11px;
+      font: 500 9px/1 "JetBrains Mono", monospace;
+      letter-spacing: 0.22em;
+      color: var(--cyan);
+    }
+    .shot-grid { display: grid; gap: 14px; }
+    .shot {
+      position: relative;
+      margin: 0;
+      border: 1px solid rgba(127, 208, 245, 0.24);
+      background: #060f1a;
+    }
+    .shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      filter: saturate(0.95) contrast(1.03);
+      transition: filter 0.4s;
+    }
+    .shot:hover img { filter: saturate(1.06) contrast(1.07); }
+    .shot figcaption {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      padding: 9px 11px;
+      border-top: 1px solid rgba(127, 208, 245, 0.16);
+      background: rgba(3, 10, 18, 0.72);
+      font: 500 9px/1.6 "JetBrains Mono", monospace;
+      letter-spacing: 0.08em;
+      color: var(--dim);
+    }
+    .shot figcaption span {
+      flex: none;
+      letter-spacing: 0.16em;
+      color: var(--cyan);
+    }
+
     /* --- download button --- */
     .dl-row {
       display: flex;
@@ -1416,13 +1459,14 @@
           data-title="NIGHT BREAK" data-meta="P-01 / NARRATIVE 2D PLATFORMER · 2026/01 – PRESENT"
           data-tags="Narrative,2D Platformer,Dynamic Map">
           <span class="brackets" aria-hidden="true"></span>
-          <figure class="project-visual" style="--c1:#06172c;--c2:#134a70">
-            <span class="cover-grid" aria-hidden="true"></span>
-            <span class="project-index">SCHEMATIC / P-01</span>
-            <span class="cover-glyph" aria-hidden="true">◐</span>
-            <svg class="telemetry" viewBox="0 0 252 32" aria-hidden="true">
-              <path d="M0 23h55l9-8 7 13 10-24 10 19h47l9-11 8 11h97" />
-            </svg>
+          <figure class="project-visual has-photo">
+            <div class="project-photo-frame">
+              <img class="project-photo" src="assets/nightbreak-gameplay.webp"
+                onerror="this.onerror=null;this.src='assets/nightbreak-gameplay.jpg';"
+                alt="NIGHT BREAK gameplay — the red-haired knight walks between glowing sorrealis plants on dark soil, heart health bar top-left, a lit elevator door top-right"
+                width="1280" height="720" loading="lazy" decoding="async" />
+              <span class="project-index">GAMEPLAY / P-01</span>
+            </div>
             <figcaption class="project-caption"><b>NIGHT BREAK</b><span>2026/01 – PRESENT</span></figcaption>
           </figure>
           <div class="project-body">
@@ -1436,6 +1480,32 @@
               <p>A story about man’s relationship with nature, substance abuse, and delusion.</p>
               <p>Light falls on the plantation planet PXVI for the first time in two hundred years, and the mystery of the glowing sorrealis plant resolves. Nature always has a reason: the glowing plant on a world of constant sun was, in retrospect, a warning of what was coming.</p>
               <p>The player crosses a world first shrouded in darkness, then glowing brightly with light. In the dark there is madness; in the light there is madness too. In the ruins of PXVI, nowhere is safe. Repair the spaceship lying broken in Hope Station and you can leave this land trapped in light and shadow — or confront whatever lurks on the moon.</p>
+            </div>
+            <div class="project-shots">
+              <h4>// BUILD FOOTAGE</h4>
+              <div class="shot-grid">
+                <figure class="shot">
+                  <img src="assets/nightbreak-title.webp"
+                    onerror="this.onerror=null;this.src='assets/nightbreak-title.jpg';"
+                    alt="Title screen: NIGHT BREAK — PXVI, a world of light and shadow, with Start Game and Quit Game over a field of glowing sorrealis plants at dawn"
+                    width="1280" height="720" loading="lazy" decoding="async" />
+                  <figcaption><span>01</span>Title screen — PXVI, a world of light and shadow</figcaption>
+                </figure>
+                <figure class="shot">
+                  <img src="assets/nightbreak-dialogue.webp"
+                    onerror="this.onerror=null;this.src='assets/nightbreak-dialogue.jpg';"
+                    alt="Dialogue scene: the Pilot says “Two hundred years of night does something to a planet. It also does something to me.” while the knight is swallowed by a tall dark plant and a one-eyed creature watches"
+                    width="1280" height="720" loading="lazy" decoding="async" />
+                  <figcaption><span>02</span>Dialogue — the world closes in while the Pilot talks</figcaption>
+                </figure>
+                <figure class="shot">
+                  <img src="assets/nightbreak-gameplay.webp"
+                    onerror="this.onerror=null;this.src='assets/nightbreak-gameplay.jpg';"
+                    alt="Gameplay: the knight walks between three glowing sorrealis plants on dark soil, with the heart health bar and cracked moon gauge top-left and a lit elevator door top-right"
+                    width="1280" height="720" loading="lazy" decoding="async" />
+                  <figcaption><span>03</span>Platforming — sorrealis as landmarks, the map read at a glance</figcaption>
+                </figure>
+              </div>
             </div>
             <div class="tags">
               <span class="tag">Narrative</span>
@@ -1824,6 +1894,8 @@
           copy.textContent = para.textContent;
           modalDesc.appendChild(copy);
         });
+        var shots = card.querySelector(".project-shots");
+        if (shots) modalDesc.appendChild(shots.cloneNode(true));
         if (!modalDesc.firstChild && card.dataset.desc) {
           var single = document.createElement("p");
           single.textContent = card.dataset.desc;
